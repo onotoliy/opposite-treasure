@@ -85,7 +85,7 @@ public class DepositService {
                              .orElse(null)
                      )
             )
-            .collect(Collectors.toUnmodifiableList());
+            .toList();
 
         return new Page<>(
             new Meta(count, new Paging(offset, numberOfRows)),
@@ -123,10 +123,10 @@ public class DepositService {
         final List<Deposit> list =  keycloak
             .getAll(parameter, repository::money);
 
-        return new Page<Deposit>(
-                new  Meta(
-                    count,
-                    new Paging(parameter.offset(), parameter.numberOfRows())
+        return new Page<>(
+                new Meta(
+                        count,
+                        new Paging(parameter.offset(), parameter.numberOfRows())
                 ),
                 list
         );

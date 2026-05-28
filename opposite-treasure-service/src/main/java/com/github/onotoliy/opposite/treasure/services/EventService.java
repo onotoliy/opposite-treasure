@@ -170,7 +170,7 @@ implements IEventService {
     }
 
     /**
-     * Преобразование записи из БД {@link Record} в объект {@link E}.
+     * Преобразование записи из БД {@link Record} в объект {@link Event}.
      *
      * @param record Запись.
      * @param toAuthor Метод получения автора.

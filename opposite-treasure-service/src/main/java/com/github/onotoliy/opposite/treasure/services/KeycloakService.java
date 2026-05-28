@@ -220,7 +220,7 @@ public class KeycloakService {
                         .map(String::toLowerCase)
                         .map(roles::get)
                         .map(RoleResource::toRepresentation)
-                        .collect(Collectors.toUnmodifiableList())
+                        .toList()
             );
 
 

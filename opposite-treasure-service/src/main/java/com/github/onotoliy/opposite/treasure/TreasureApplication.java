@@ -2,8 +2,6 @@ package com.github.onotoliy.opposite.treasure;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * Главный класс приложения.
@@ -11,8 +9,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * @author Anatoliy Pokhresnyi
  */
 @SpringBootApplication
-@EnableScheduling
-@EnableCaching(proxyTargetClass = true)
 public class TreasureApplication {
 
     /**
