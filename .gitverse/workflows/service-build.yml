@@ -27,7 +27,7 @@ jobs:
       - name: Install Docker
         run: |
           apt-get update
-          apt-get -y install docker
+          apt-get -y install docker.io
 
       - name: Build with Maven
         run: ./mvnw clean package
