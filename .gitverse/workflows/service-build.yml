@@ -49,8 +49,7 @@ jobs:
       - name: Build with Maven
         run: ./mvnw clean package -Plive-postgres
         env:
-          DB_HOST: localhost
-          DB_PORT: 5432
+          DB_HOST: localhost:5432
           DB_NAME: testdb
           DB_USER: test
           DB_PASSWORD: test

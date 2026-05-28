@@ -256,9 +256,9 @@
             <id>live-postgres</id>
 
             <properties>
-                <jooq.jdbc.url>jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:testdb}</jooq.jdbc.url>
-                <jooq.jdbc.user>${DB_USER:test}</jooq.jdbc.user>
-                <jooq.jdbc.password>${DB_PASSWORD:test}</jooq.jdbc.password>
+                <jooq.jdbc.url>jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}</jooq.jdbc.url>
+                <jooq.jdbc.user>${DB_USER}</jooq.jdbc.user>
+                <jooq.jdbc.password>${DB_PASSWORD}</jooq.jdbc.password>
             </properties>
 
             <build>
