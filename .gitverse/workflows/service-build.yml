@@ -46,6 +46,15 @@ jobs:
           key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2
 
+      - name: Wait for Postgres
+        run: |
+          for i in {1..30}; do
+            pg_isready -h postgres -U test && exit 0
+            echo "waiting for postgres..."
+            sleep 2
+          done
+          exit 1
+
       - name: Build with Maven
         run: ./mvnw clean package -Plive-postgres
         env:
