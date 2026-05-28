@@ -1,0 +1,19 @@
+### VisualStudioCode
+.vscode/
+.history/
+*.vsix
+
+### JetBrains
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Gradle
+.gradle
+**/build/
+!src/**/build/
+/.kotlin/
+/kotlin-js-store/
+/src/

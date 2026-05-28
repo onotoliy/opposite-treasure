@@ -1,0 +1,1708 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://91.201.41.66/api/treasure/v1",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/transaction": {
+      "get": {
+        "tags": [
+          "transaction-resource"
+        ],
+        "summary": "Поиск транзакций",
+        "operationId": "getAllTransactionResource",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Название",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user",
+            "in": "query",
+            "description": "Уникальный идентификатор пользователя",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          {
+            "name": "event",
+            "in": "query",
+            "description": "Уникальный идентификатор события",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Тип",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "COST",
+                "CONTRIBUTION",
+                "WRITE_OFF",
+                "PAID",
+                "EARNED"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Количество записей которое необходимо пропустить",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "numberOfRows",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageTransaction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "transaction-resource"
+        ],
+        "summary": "Изменение объекта",
+        "operationId": "updateTransactionResource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Transaction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transaction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт (Conflict)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "transaction-resource"
+        ],
+        "summary": "Создание объекта",
+        "operationId": "createTransactionResource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Transaction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transaction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт (Conflict)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/event": {
+      "get": {
+        "tags": [
+          "event-resource"
+        ],
+        "summary": "Поиск транзакций",
+        "operationId": "getAllEventResource",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Название",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Количество записей которое необходимо пропустить",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "numberOfRows",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageEvent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "event-resource"
+        ],
+        "summary": "Изменение объекта",
+        "operationId": "updateEventResource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт (Conflict)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "event-resource"
+        ],
+        "summary": "Создание объекта",
+        "operationId": "createEventResource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт (Conflict)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposit": {
+      "get": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Поиск депозитов",
+        "operationId": "getAllDepositResource",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Поисковая строка",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enable",
+            "in": "query",
+            "description": "Активные пользователи",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Количество записей которое необходимо пропустить",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "numberOfRows",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDeposit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Изменение депозита",
+        "operationId": "updateDepositResource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Deposit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deposit"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт (Conflict)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Создание депозита",
+        "operationId": "createDepositResource",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Deposit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deposit"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт (Conflict)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transaction/{uuid}": {
+      "get": {
+        "tags": [
+          "transaction-resource"
+        ],
+        "summary": "Получение объекта",
+        "operationId": "getTransactionResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор объекта",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transaction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "transaction-resource"
+        ],
+        "summary": "Удаление объекта",
+        "operationId": "deleteTransactionResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор объекта",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/event/{uuid}": {
+      "get": {
+        "tags": [
+          "event-resource"
+        ],
+        "summary": "Получение объекта",
+        "operationId": "getEventResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор объекта",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "event-resource"
+        ],
+        "summary": "Удаление объекта",
+        "operationId": "deleteEventResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор объекта",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/event/{uuid}/debtors": {
+      "get": {
+        "tags": [
+          "event-resource"
+        ],
+        "summary": "Получение списка должников",
+        "operationId": "getDebtorsEventResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор события",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Количество записей которое необходимо пропустить",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "numberOfRows",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDeposit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposit/{uuid}": {
+      "get": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Получение депозита пользователя",
+        "operationId": "getDepositResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор депозита",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deposit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Удаление депозита",
+        "operationId": "deleteDepositResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор депозита",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposit/{uuid}/debts": {
+      "get": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Получение списка долгов пользователя",
+        "operationId": "getDebtsDepositResource",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Уникальный идентификатор депозита",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Количество записей которое необходимо пропустить",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "numberOfRows",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageEvent"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposit/me": {
+      "get": {
+        "tags": [
+          "deposit-resource"
+        ],
+        "summary": "Получение депозита авторизованного пользователя",
+        "operationId": "getDepositResource_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deposit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cashbox": {
+      "get": {
+        "tags": [
+          "cashbox-resource"
+        ],
+        "summary": "Получение информации о кассе",
+        "operationId": "getCashboxResource",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cashbox"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос (Bad Request)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено (Not Found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера (Internal Server Error)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionInformation"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Option": {
+        "type": "object",
+        "description": "Короткая информация об объекте",
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Уникальный иденитификатор"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название"
+          }
+        },
+        "required": [
+          "name",
+          "uuid"
+        ]
+      },
+      "Transaction": {
+        "type": "object",
+        "description": "Транзакция",
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Уникальный иденитификатор"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название"
+          },
+          "cash": {
+            "type": "string",
+            "description": "Сумма"
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип",
+            "enum": [
+              "NONE",
+              "COST",
+              "CONTRIBUTION",
+              "WRITE_OFF",
+              "PAID",
+              "EARNED"
+            ]
+          },
+          "person": {
+            "$ref": "#/components/schemas/Option",
+            "description": "Пользователь"
+          },
+          "event": {
+            "$ref": "#/components/schemas/Option",
+            "description": "Событие"
+          },
+          "transactionDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата транзакии"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания"
+          },
+          "author": {
+            "$ref": "#/components/schemas/Option",
+            "description": "Автор"
+          },
+          "deletionDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата удаления"
+          }
+        },
+        "required": [
+          "author",
+          "cash",
+          "creationDate",
+          "name",
+          "transactionDate",
+          "type",
+          "uuid"
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "description": "Событие",
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Уникальный иденитификатор"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название"
+          },
+          "contribution": {
+            "type": "string",
+            "description": "Сумма взноса"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "До какого числа сдать"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания"
+          },
+          "author": {
+            "$ref": "#/components/schemas/Option",
+            "description": "Автор"
+          },
+          "deletionDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата удаления"
+          }
+        },
+        "required": [
+          "author",
+          "contribution",
+          "creationDate",
+          "deadline",
+          "name",
+          "uuid"
+        ]
+      },
+      "Deposit": {
+        "type": "object",
+        "description": "Депозит",
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Уникальный иденитификатор"
+          },
+          "username": {
+            "type": "string",
+            "description": "Имя пользователя"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Имя"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Фамилия"
+          },
+          "patronymic": {
+            "type": "string",
+            "description": "Отчество"
+          },
+          "deposit": {
+            "type": "string",
+            "description": "Депозит"
+          },
+          "logo": {
+            "type": "string",
+            "description": "Аватар"
+          },
+          "email": {
+            "type": "string",
+            "description": "Адрес электронной почты"
+          },
+          "birthday": {
+            "type": "string",
+            "format": "date-time",
+            "description": "День рождения"
+          },
+          "joiningDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата вступления"
+          },
+          "position": {
+            "type": "string",
+            "description": "Должность",
+            "enum": [
+              "PRESIDENT",
+              "VICE_PRESIDENT",
+              "TREASURER",
+              "SECRETARY",
+              "MEMBER",
+              "FRIEND",
+              "NONE"
+            ]
+          }
+        },
+        "required": [
+          "birthday",
+          "deposit",
+          "email",
+          "firstName",
+          "joiningDate",
+          "lastName",
+          "patronymic",
+          "position",
+          "username",
+          "uuid"
+        ]
+      },
+      "Meta": {
+        "type": "object",
+        "description": "Мета данные о странице",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество записей"
+          },
+          "paging": {
+            "$ref": "#/components/schemas/Paging",
+            "description": "Описание страницы"
+          }
+        },
+        "required": [
+          "paging",
+          "total"
+        ]
+      },
+      "PageTransaction": {
+        "type": "object",
+        "description": "Страница",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "description": "Мета данные о странице"
+          },
+          "context": {
+            "type": "array",
+            "description": "Содержимое страницы",
+            "items": {
+              "$ref": "#/components/schemas/Transaction"
+            }
+          }
+        },
+        "required": [
+          "context",
+          "meta"
+        ]
+      },
+      "Paging": {
+        "type": "object",
+        "description": "Описание страницы",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Начальный элемент"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Размер страницы"
+          }
+        },
+        "required": [
+          "size",
+          "start"
+        ]
+      },
+      "PageEvent": {
+        "type": "object",
+        "description": "Страница",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "description": "Мета данные о странице"
+          },
+          "context": {
+            "type": "array",
+            "description": "Содержимое страницы",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        },
+        "required": [
+          "context",
+          "meta"
+        ]
+      },
+      "PageDeposit": {
+        "type": "object",
+        "description": "Страница",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta",
+            "description": "Мета данные о странице"
+          },
+          "context": {
+            "type": "array",
+            "description": "Содержимое страницы",
+            "items": {
+              "$ref": "#/components/schemas/Deposit"
+            }
+          }
+        },
+        "required": [
+          "context",
+          "meta"
+        ]
+      },
+      "Cashbox": {
+        "type": "object",
+        "description": "Информация о кассе",
+        "properties": {
+          "deposit": {
+            "type": "string",
+            "description": "Сумма в кассе"
+          },
+          "lastUpdateDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата последнего изменения"
+          }
+        },
+        "required": [
+          "deposit",
+          "lastUpdateDate"
+        ]
+      },
+      "ExceptionInformation": {
+        "description": "Информация об ошибке",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Статус",
+            "enum": [
+              "INTERNAL_SERVER_ERROR",
+              "BAD_REQUEST",
+              "NOT_FOUND",
+              "CONFLICT"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "Сообщение об ошибке"
+          }
+        },
+        "required": [
+          "message",
+          "status"
+        ]
+      }
+    }
+  }
+}

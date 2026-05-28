@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+  <changeSet id="2019-07-02-1-treasure-data" author="onotoliy">
+    <insert tableName="treasure_event">
+      <column name="guid" type="uuid" value="c3f2a15b-b087-4f89-b893-cd7cbe466a2e"/>
+      <column name="name" type="varchar(255)" value="Взносы за июль"/>
+      <column name="contribution" type="numeric" valueNumeric="1000.0"/>
+      <column name="total" type="numeric" valueNumeric="10000.0"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+      <column name="deadline" type="datetime" value="now()"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+    </insert>
+
+    <insert tableName="treasure_event">
+      <column name="guid" type="uuid" value="79e1ce53-bddd-4c53-8671-80e83ea28f72"/>
+      <column name="name" type="varchar(255)" value="Взносы за август"/>
+      <column name="contribution" type="numeric" valueNumeric="1000.0"/>
+      <column name="total" type="numeric" valueNumeric="10000.0"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+      <column name="deadline" type="datetime" value="now()"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+    </insert>
+
+    <insert tableName="treasure_event">
+      <column name="guid" type="uuid" value="5d000637-36b5-4fa0-a3ff-bb4b16621466"/>
+      <column name="name" type="varchar(255)" value="Взносы за сентябрь"/>
+      <column name="contribution" type="numeric" valueNumeric="1000.0"/>
+      <column name="total" type="numeric" valueNumeric="10000.0"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+      <column name="deadline" type="datetime" value="now()"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+    </insert>
+
+    <insert tableName="treasure_event">
+      <column name="guid" type="uuid" value="a276deb4-0a93-4fc1-b9f8-76dbda5f3c7d"/>
+      <column name="name" type="varchar(255)" value="Закрытие мото-сезона 2019 Улан-Удэ"/>
+      <column name="contribution" type="numeric" valueNumeric="0"/>
+      <column name="total" type="numeric" valueNumeric="0"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+      <column name="deadline" type="datetime" value="now()"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+    </insert>
+
+    <insert tableName="treasure_event">
+      <column name="guid" type="uuid" value="136dd971-d17b-4dbf-9db8-91a1fc5e1442"/>
+      <column name="name" type="varchar(255)" value="Взносы за октябрь"/>
+      <column name="contribution" type="numeric" valueNumeric="2000.0"/>
+      <column name="total" type="numeric" valueNumeric="20000.0"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+      <column name="deadline" type="datetime" value="now()"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+    </insert>
+  </changeSet>
+
+  <changeSet id="2019-07-18-1-treasure-data" author="onotoliy">
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="8b833546-f4b3-4137-9863-1b88a982f3fd"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="6f1f06f9-57e3-44fa-8fb8-cc76a67e43fe"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="e2f2d134-8127-4ade-86e6-ea1ba250ce3c"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="597cd539-3683-4943-9914-169e50d294b4"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="1519f13d-e891-4229-a2c4-d8770b35bb5e"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="fad1f03b-8f89-42dd-bc08-f8216007a054"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="c51cfed0-99f9-49ce-aea8-5c9fbda83c68"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="1ec64404-eac1-45e3-bdb7-023def4da3e6"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+
+    <insert tableName="treasure_deposit">
+      <column name="user_uuid" type="uuid" value="c135bf10-8f2d-4c00-8558-4555b482a1c3"/>
+      <column name="deposit" type="numeric" valueNumeric="0.0"/>
+    </insert>
+  </changeSet>
+
+  <!--
+  <changeSet id="2019-07-18-2-treasure-data" author="onotoliy">
+    <insert tableName="treasure_transaction">
+      <column name="guid" type="uuid" value="ea8dae3c-ca0a-4cb7-92a1-950d4ed7f036"/>
+      <column name="name" type="varchar(255)" value="Членские взносы от Александра"/>
+      <column name="cash" type="numeric" valueNumeric="1000"/>
+      <column name="user_guid" type="uuid" value="8098207c-6fbb-45ec-ae10-184607262a1a"/>
+      <column name="event_guid" type="uuid" value="c3f2a15b-b087-4f89-b893-cd7cbe466a2e"/>
+      <column name="type" type="varchar(255)" value="CONTRIBUTION"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+    </insert>
+
+    <insert tableName="treasure_transaction">
+      <column name="guid" type="uuid" value="339f7d0f-5fec-4498-89c5-853e8e911cfc"/>
+      <column name="name" type="varchar(255)" value="Членские взносы от Максима"/>
+      <column name="cash" type="numeric" valueNumeric="1000"/>
+      <column name="user_guid" type="uuid" value="7167c7d7-9695-4a6c-b746-b860255b36bb"/>
+      <column name="type" type="varchar(255)" value="CONTRIBUTION"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+    </insert>
+
+    <insert tableName="treasure_transaction">
+      <column name="guid" type="uuid" value="353b586c-1af9-45ec-b940-0d6623f1521f"/>
+      <column name="name" type="varchar(255)" value="Закрытие мото-сезона 2019 Улан-Удэ (Продукты)"/>
+      <column name="cash" type="numeric" valueNumeric="1000"/>
+      <column name="event_guid" type="uuid" value="a276deb4-0a93-4fc1-b9f8-76dbda5f3c7d"/>
+      <column name="type" type="varchar(255)" value="COST"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+    </insert>
+
+    <insert tableName="treasure_transaction">
+      <column name="guid" type="uuid" value="0ca5620e-a05e-4665-aed8-fb7a18ac9c52"/>
+      <column name="name" type="varchar(255)" value="Закрытие мото-сезона 2019 Улан-Удэ (Бензин)"/>
+      <column name="cash" type="numeric" valueNumeric="1000"/>
+      <column name="event_guid" type="uuid" value="a276deb4-0a93-4fc1-b9f8-76dbda5f3c7d"/>
+      <column name="type" type="varchar(255)" value="COST"/>
+      <column name="author" type="uuid" value="c3facefb-c626-4505-8a7f-b3f83f308bfc"/>
+      <column name="creation_date" type="datetime" value="now()"/>
+    </insert>
+  </changeSet>
+  -->
+</databaseChangeLog>
