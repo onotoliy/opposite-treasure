@@ -104,14 +104,12 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Testcontainers (ONLY for local profile) -->
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>postgresql</artifactId>
             <version>${testcontainers.version}</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -128,7 +126,6 @@
                 <version>1.5</version>
             </plugin>
 
-            <!-- CHECKSTYLE -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
@@ -156,176 +153,66 @@
                     </dependency>
                 </dependencies>
             </plugin>
+
+            <plugin>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-jooq-codegen-maven-plugin</artifactId>
+                <version>0.0.4</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.testcontainers</groupId>
+                        <artifactId>postgresql</artifactId>
+                        <version>${testcontainers.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.postgresql</groupId>
+                        <artifactId>postgresql</artifactId>
+                        <version>${postgresql.jdbc.version}</version>
+                    </dependency>
+                </dependencies>
+                <executions>
+                    <execution>
+                        <id>generate-jooq-sources</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                        <configuration>
+                            <database>
+                                <type>POSTGRES</type>
+                                <containerImage>postgres:15-alpine</containerImage>
+                            </database>
+                            <liquibase>
+                                <changeLogDirectory>src/main/resources/liquibase</changeLogDirectory>
+                                <changeLogPath>db.changelog-master.xml</changeLogPath>
+                                <liquibaseSchemaName>public</liquibaseSchemaName>
+                                <defaultSchemaName>public</defaultSchemaName>
+                            </liquibase>
+                            <jooq>
+                                <generator>
+                                    <database>
+                                        <includes>.*</includes>
+                                        <excludes>DATABASECHANGE.*</excludes>
+                                        <inputSchema>public</inputSchema>
+                                        <forcedTypes>
+                                            <forcedType>
+                                                <name>INSTANT</name>
+                                                <includeTypes>TIMESTAMPTZ</includeTypes>
+                                            </forcedType>
+                                        </forcedTypes>
+                                    </database>
+                                    <target>
+                                        <packageName>com.github.onotoliy.opposite.treasure.jooq</packageName>
+                                        <directory>target/generated-sources/jooq</directory>
+                                    </target>
+                                </generator>
+                            </jooq>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 
-    <profiles>
-
-        <!-- LOCAL DEV: Testcontainers -->
-        <profile>
-            <id>testcontainers</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-
-            <properties>
-                <jooq.jdbc.url>jdbc:tc:postgresql:18-alpine:///testdb</jooq.jdbc.url>
-                <jooq.jdbc.user>test</jooq.jdbc.user>
-                <jooq.jdbc.password>test</jooq.jdbc.password>
-            </properties>
-
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.testcontainers</groupId>
-                        <artifactId>testcontainers-jooq-codegen-maven-plugin</artifactId>
-                        <version>0.0.4</version>
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.testcontainers</groupId>
-                                <artifactId>postgresql</artifactId>
-                                <version>${testcontainers.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.postgresql</groupId>
-                                <artifactId>postgresql</artifactId>
-                                <version>${postgresql.jdbc.version}</version>
-                            </dependency>
-                        </dependencies>
-                        <executions>
-                            <execution>
-                                <id>generate-jooq-sources</id>
-                                <phase>generate-sources</phase>
-                                <goals>
-                                    <goal>generate</goal>
-                                </goals>
-                                <configuration>
-                                    <database>
-                                        <type>POSTGRES</type>
-                                        <properties>
-                                            <property>
-                                                <key>jdbc.url</key>
-                                                <value>${jooq.jdbc.url}</value>
-                                            </property>
-                                            <property>
-                                                <key>jdbc.user</key>
-                                                <value>${jooq.jdbc.user}</value>
-                                            </property>
-                                            <property>
-                                                <key>jdbc.password</key>
-                                                <value>${jooq.jdbc.password}</value>
-                                            </property>
-                                        </properties>
-                                        <inputSchema>public</inputSchema>
-                                    </database>
-                                    <liquibase>
-                                        <changeLogDirectory>src/main/resources/liquibase</changeLogDirectory>
-                                        <changeLogPath>db.changelog-master.xml</changeLogPath>
-                                        <liquibaseSchemaName>public</liquibaseSchemaName>
-                                        <defaultSchemaName>public</defaultSchemaName>
-                                    </liquibase>
-                                    <jooq>
-                                        <generator>
-                                            <database>
-                                                <includes>.*</includes>
-                                                <excludes>DATABASECHANGE.*</excludes>
-                                                <inputSchema>public</inputSchema>
-                                                <forcedTypes>
-                                                    <forcedType>
-                                                        <name>INSTANT</name>
-                                                        <includeTypes>TIMESTAMPTZ</includeTypes>
-                                                    </forcedType>
-                                                </forcedTypes>
-                                            </database>
-                                            <target>
-                                                <packageName>com.github.onotoliy.opposite.treasure.jooq</packageName>
-                                                <directory>target/generated-sources/jooq</directory>
-                                            </target>
-                                        </generator>
-                                    </jooq>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-        <!-- CI: live Postgres -->
-        <profile>
-            <id>live-postgres</id>
-
-            <properties>
-                <jooq.jdbc.url>jdbc:postgresql://${DB_HOST}/${DB_NAME}</jooq.jdbc.url>
-                <jooq.jdbc.user>${DB_USER}</jooq.jdbc.user>
-                <jooq.jdbc.password>${DB_PASSWORD}</jooq.jdbc.password>
-            </properties>
-
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.jooq</groupId>
-                        <artifactId>jooq-codegen-maven</artifactId>
-                        <version>3.21.4</version>
-
-                        <executions>
-                            <execution>
-                                <id>generate-jooq</id>
-                                <phase>generate-sources</phase>
-
-                                <goals>
-                                    <goal>generate</goal>
-                                </goals>
-
-                                <configuration>
-
-                                    <jdbc>
-                                        <driver>org.postgresql.Driver</driver>
-                                        <url>${jooq.jdbc.url}</url>
-                                        <user>${jooq.jdbc.user}</user>
-                                        <password>${jooq.jdbc.password}</password>
-                                    </jdbc>
-
-                                    <generator>
-                                        <database>
-                                            <name>org.jooq.meta.postgres.PostgresDatabase</name>
-                                            <inputSchema>public</inputSchema>
-
-                                            <forcedTypes>
-                                                <forcedType>
-                                                    <name>INSTANT</name>
-                                                    <includeTypes>TIMESTAMPTZ</includeTypes>
-                                                </forcedType>
-                                            </forcedTypes>
-                                        </database>
-
-                                        <generate>
-                                            <pojos>true</pojos>
-                                            <daos>false</daos>
-                                        </generate>
-
-                                        <target>
-                                            <packageName>com.github.onotoliy.opposite.treasure.jooq</packageName>
-                                            <directory>target/generated-sources/jooq</directory>
-                                        </target>
-
-                                    </generator>
-                                </configuration>
-                            </execution>
-                        </executions>
-
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.postgresql</groupId>
-                                <artifactId>postgresql</artifactId>
-                                <version>${postgresql.jdbc.version}</version>
-                            </dependency>
-                        </dependencies>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-    </profiles>
 
 </project>
