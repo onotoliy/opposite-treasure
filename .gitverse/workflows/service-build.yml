@@ -24,5 +24,10 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Install Docker
+        run: |
+          apt-get update
+          apt-get -y install docker
+
       - name: Build with Maven
         run: ./mvnw clean package
