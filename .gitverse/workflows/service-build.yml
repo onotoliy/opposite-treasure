@@ -14,6 +14,21 @@ jobs:
       run:
         working-directory: opposite-treasure-service
 
+    services:
+      postgres:
+        image: postgres:18.4
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -24,11 +39,6 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install Docker
-        run: |
-          apt-get update
-          apt-get -y install docker.io
-
       - name: Cache Maven packages
         uses: actions/cache@v4
         with:
@@ -37,7 +47,5 @@ jobs:
           restore-keys: ${{ runner.os }}-m2
 
       - name: Build with Maven
-        run: |
-          sudo service docker start || sudo dockerd &
-          ./mvnw clean package
+        run: ./mvnw clean package -Plive-postgres
         

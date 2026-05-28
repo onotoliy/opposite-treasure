@@ -1,29 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.0.6</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
+
     <groupId>ru.github.onotoliy</groupId>
     <artifactId>opposite-treasure</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <properties>
         <java.version>21</java.version>
+
         <checkstyle.version>7.8.1</checkstyle.version>
         <jacoco.version>0.8.4</jacoco.version>
 
         <testcontainers.version>1.21.4</testcontainers.version>
         <postgresql.jdbc.version>42.6.0</postgresql.jdbc.version>
+
+        <!-- jOOQ config -->
+        <jooq.jdbc.url>jdbc:tc:postgresql:16-alpine:///testdb</jooq.jdbc.url>
+        <jooq.jdbc.user>test</jooq.jdbc.user>
+        <jooq.jdbc.password>test</jooq.jdbc.password>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- OpenAPI 3 -->
             <dependency>
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-bom</artifactId>
@@ -35,59 +44,79 @@
     </dependencyManagement>
 
     <dependencies>
-        <!-- Spring Boot -->
+
+        <!-- Spring -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jooq</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-liquibase</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
 
+        <!-- Keycloak -->
         <dependency>
             <groupId>org.keycloak</groupId>
             <artifactId>keycloak-admin-client</artifactId>
             <version>26.0.6</version>
         </dependency>
 
+        <!-- Postgres -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
 
+        <!-- TEST -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jooq-test</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-liquibase-test</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- Testcontainers (ONLY for local profile) -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
+
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -99,6 +128,7 @@
                 <version>1.5</version>
             </plugin>
 
+            <!-- CHECKSTYLE -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
@@ -127,6 +157,7 @@
                 </dependencies>
             </plugin>
 
+            <!-- jOOQ CODEGEN (FIXED) -->
             <plugin>
                 <groupId>org.testcontainers</groupId>
                 <artifactId>testcontainers-jooq-codegen-maven-plugin</artifactId>
@@ -146,14 +177,28 @@
                 <executions>
                     <execution>
                         <id>generate-jooq-sources</id>
+                        <phase>generate-sources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
-                        <phase>generate-sources</phase>
                         <configuration>
                             <database>
                                 <type>POSTGRES</type>
-                                <containerImage>postgres:18-alpine</containerImage>
+                                <properties>
+                                    <property>
+                                        <key>jdbc.url</key>
+                                        <value>${jooq.jdbc.url}</value>
+                                    </property>
+                                    <property>
+                                        <key>jdbc.user</key>
+                                        <value>${jooq.jdbc.user}</value>
+                                    </property>
+                                    <property>
+                                        <key>jdbc.password</key>
+                                        <value>${jooq.jdbc.password}</value>
+                                    </property>
+                                </properties>
+                                <inputSchema>public</inputSchema>
                             </database>
                             <liquibase>
                                 <changeLogDirectory>src/main/resources/liquibase</changeLogDirectory>
@@ -184,6 +229,37 @@
                     </execution>
                 </executions>
             </plugin>
+
         </plugins>
     </build>
+
+    <profiles>
+
+        <!-- LOCAL DEV: Testcontainers -->
+        <profile>
+            <id>testcontainers</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+
+            <properties>
+                <jooq.jdbc.url>jdbc:tc:postgresql:18-alpine:///testdb</jooq.jdbc.url>
+                <jooq.jdbc.user>test</jooq.jdbc.user>
+                <jooq.jdbc.password>test</jooq.jdbc.password>
+            </properties>
+        </profile>
+
+        <!-- CI: live Postgres -->
+        <profile>
+            <id>live-postgres</id>
+
+            <properties>
+                <jooq.jdbc.url>jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:testdb}</jooq.jdbc.url>
+                <jooq.jdbc.user>${DB_USER:test}</jooq.jdbc.user>
+                <jooq.jdbc.password>${DB_PASSWORD:test}</jooq.jdbc.password>
+            </properties>
+        </profile>
+
+    </profiles>
+
 </project>
