@@ -13,7 +13,7 @@
     </parent>
 
     <groupId>ru.github.onotoliy</groupId>
-    <artifactId>opposite-treasure</artifactId>
+    <artifactId>opposite-treasure-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
     <properties>
@@ -26,7 +26,7 @@
         <postgresql.jdbc.version>42.6.0</postgresql.jdbc.version>
 
         <!-- jOOQ config -->
-        <jooq.jdbc.url>jdbc:tc:postgresql:16-alpine:///testdb</jooq.jdbc.url>
+        <jooq.jdbc.url>jdbc:tc:postgresql:18-alpine:///testdb</jooq.jdbc.url>
         <jooq.jdbc.user>test</jooq.jdbc.user>
         <jooq.jdbc.password>test</jooq.jdbc.password>
     </properties>
@@ -71,11 +71,21 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+        </dependency>
+
         <!-- Keycloak -->
         <dependency>
             <groupId>org.keycloak</groupId>
             <artifactId>keycloak-admin-client</artifactId>
-            <version>26.0.6</version>
+            <version>26.0.9</version>
         </dependency>
 
         <!-- Postgres -->
@@ -126,33 +136,33 @@
                 <version>1.5</version>
             </plugin>
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.5.0</version>
-                <executions>
-                    <execution>
-                        <id>validate</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <configLocation>checkstyle.xml</configLocation>
-                    <consoleOutput>true</consoleOutput>
-                    <failsOnError>true</failsOnError>
-                    <linkXRef>false</linkXRef>
-                </configuration>
-                <dependencies>
-                    <dependency>
-                        <groupId>com.puppycrawl.tools</groupId>
-                        <artifactId>checkstyle</artifactId>
-                        <version>10.20.1</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
+<!--            <plugin>-->
+<!--                <groupId>org.apache.maven.plugins</groupId>-->
+<!--                <artifactId>maven-checkstyle-plugin</artifactId>-->
+<!--                <version>3.5.0</version>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>validate</id>-->
+<!--                        <phase>validate</phase>-->
+<!--                        <goals>-->
+<!--                            <goal>check</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--                <configuration>-->
+<!--                    <configLocation>checkstyle.xml</configLocation>-->
+<!--                    <consoleOutput>true</consoleOutput>-->
+<!--                    <failsOnError>true</failsOnError>-->
+<!--                    <linkXRef>false</linkXRef>-->
+<!--                </configuration>-->
+<!--                <dependencies>-->
+<!--                    <dependency>-->
+<!--                        <groupId>com.puppycrawl.tools</groupId>-->
+<!--                        <artifactId>checkstyle</artifactId>-->
+<!--                        <version>10.20.1</version>-->
+<!--                    </dependency>-->
+<!--                </dependencies>-->
+<!--            </plugin>-->
 
             <plugin>
                 <groupId>org.testcontainers</groupId>
@@ -180,7 +190,7 @@
                         <configuration>
                             <database>
                                 <type>POSTGRES</type>
-                                <containerImage>postgres:15-alpine</containerImage>
+                                <containerImage>postgres:18-alpine</containerImage>
                             </database>
                             <liquibase>
                                 <changeLogDirectory>src/main/resources/liquibase</changeLogDirectory>

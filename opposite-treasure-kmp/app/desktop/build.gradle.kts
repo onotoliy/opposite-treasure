@@ -29,7 +29,7 @@ compose.desktop {
                 org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi
             )
             packageName = "OppositeTreasure"
-            packageVersion = System.getenv("VERSION") ?: "1.0"
+            packageVersion = System.getenv("VERSION") ?: "1.0.0"
             includeAllModules = true
         }
 

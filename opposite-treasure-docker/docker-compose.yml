@@ -9,7 +9,7 @@ services:
       start_period: 30s
       timeout: 5s
     ports:
-      - "5432:5432"
+      - "15432:5432"
     networks:
       - treasure-net
     volumes:
@@ -47,8 +47,30 @@ services:
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
       KC_HTTP_RELATIVE_PATH: /auth
       KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_URL: http://keycloak:8080
       KC_HOSTNAME_STRICT: "false"
       KC_PROXY_HEADERS: xforwarded
 
+  opposite-treasure-service:
+    container_name: oppoisite-treasure-service
+    image: ghcr.io/onotoliy/opposite-treasure-service:master
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    ports:
+      - "18081:8081"
+    networks:
+      - treasure-net
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresql:5432/${TREASURE_DB}
+      SPRING_DATASOURCE_USERNAME: ${TREASURE_DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${TREASURE_DB_PASSWORD}
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${TREASURE_KEYCLOAK_BASE_URL}/realms/${TREASURE_KEYCLOAK_REALM}
+      TREASURE_KEYCLOAK_BASE_URL: ${TREASURE_KEYCLOAK_BASE_URI}
+      TREASURE_KEYCLOAK_REALM: ${TREASURE_KEYCLOAK_REALM}
+      TREASURE_KEYCLOAK_CLIENT_ID: ${TREASURE_KEYCLOAK_CLIENT_ID}
+      TREASURE_KEYCLOAK_CLIENT_SECRET: ${TREASURE_KEYCLOAK_CLIENT_SECRET}
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: DEBUG
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY_OAUTH2: DEBUG
 networks:
   treasure-net:

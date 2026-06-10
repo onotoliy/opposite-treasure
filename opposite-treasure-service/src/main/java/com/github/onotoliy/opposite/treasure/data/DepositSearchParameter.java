@@ -2,6 +2,7 @@ package com.github.onotoliy.opposite.treasure.data;
 
 import com.github.onotoliy.opposite.treasure.data.core.SearchParameter;
 import io.swagger.v3.oas.annotations.Parameter;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
@@ -22,9 +23,11 @@ public record DepositSearchParameter(
     Boolean enable,
     @Parameter(description = "Количество записей которое необходимо пропустить")
     @RequestParam(value = "offset", required = false, defaultValue = "0")
+    @DefaultValue("0")
     int offset,
     @Parameter(description = "Размер страницы")
     @RequestParam(value = "numberOfRows", required = false, defaultValue = "10")
+    @DefaultValue("10")
     int numberOfRows
 ) implements SearchParameter {
 

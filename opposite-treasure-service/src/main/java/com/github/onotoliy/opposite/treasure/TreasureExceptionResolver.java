@@ -26,65 +26,65 @@ public class TreasureExceptionResolver {
 
     }
 
-    /**
-     * Преобразовывает ошибку {@link ModificationException} в читаемых формат
-     * клиента {@link ExceptionInformation}.
-     *
-     * @param e Ошибка.
-     * @return Ошибка
-     */
-    @ExceptionHandler(ModificationException.class)
-    public ResponseEntity<ExceptionInformation> resolve(
-            final ModificationException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                             .body(new ExceptionInformation(
-                                HTTPStatus.BAD_REQUEST, e.getMessage()));
-    }
-
-    /**
-     * Преобразовывает ошибку {@link NotFoundException} в читаемых формат
-     * клиента {@link ExceptionInformation}.
-     *
-     * @param e Ошибка.
-     * @return Ошибка
-     */
-    @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ExceptionInformation> resolve(
-            final NotFoundException e) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                             .body(new ExceptionInformation(
-                                HTTPStatus.NOT_FOUND, e.getMessage()));
-    }
-
-    /**
-     * Преобразовывает ошибку {@link NotUniqueException} в читаемых формат
-     * клиента {@link ExceptionInformation}.
-     *
-     * @param e Ошибка.
-     * @return Ошибка
-     */
-    @ExceptionHandler(NotUniqueException.class)
-    public ResponseEntity<ExceptionInformation> resolve(
-            final NotUniqueException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT)
-                             .body(new ExceptionInformation(
-                                HTTPStatus.CONFLICT,
-                                e.getMessage()));
-    }
-
-    /**
-     * Преобразовывает ошибку {@link Exception} в читаемых формат
-     * клиента {@link ExceptionInformation}.
-     *
-     * @param e Ошибка.
-     * @return Ошибка
-     */
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ExceptionInformation> resolve(
-        final Exception e) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                             .body(new ExceptionInformation(
-                                 HTTPStatus.INTERNAL_SERVER_ERROR,
-                                 e.getMessage()));
-    }
+//    /**
+//     * Преобразовывает ошибку {@link ModificationException} в читаемых формат
+//     * клиента {@link ExceptionInformation}.
+//     *
+//     * @param e Ошибка.
+//     * @return Ошибка
+//     */
+//    @ExceptionHandler(ModificationException.class)
+//    public ResponseEntity<ExceptionInformation> resolve(
+//            final ModificationException e) {
+//        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+//                             .body(new ExceptionInformation(
+//                                HTTPStatus.BAD_REQUEST, e.getMessage()));
+//    }
+//
+//    /**
+//     * Преобразовывает ошибку {@link NotFoundException} в читаемых формат
+//     * клиента {@link ExceptionInformation}.
+//     *
+//     * @param e Ошибка.
+//     * @return Ошибка
+//     */
+//    @ExceptionHandler(NotFoundException.class)
+//    public ResponseEntity<ExceptionInformation> resolve(
+//            final NotFoundException e) {
+//        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+//                             .body(new ExceptionInformation(
+//                                HTTPStatus.NOT_FOUND, e.getMessage()));
+//    }
+//
+//    /**
+//     * Преобразовывает ошибку {@link NotUniqueException} в читаемых формат
+//     * клиента {@link ExceptionInformation}.
+//     *
+//     * @param e Ошибка.
+//     * @return Ошибка
+//     */
+//    @ExceptionHandler(NotUniqueException.class)
+//    public ResponseEntity<ExceptionInformation> resolve(
+//            final NotUniqueException e) {
+//        return ResponseEntity.status(HttpStatus.CONFLICT)
+//                             .body(new ExceptionInformation(
+//                                HTTPStatus.CONFLICT,
+//                                e.getMessage()));
+//    }
+//
+//    /**
+//     * Преобразовывает ошибку {@link Exception} в читаемых формат
+//     * клиента {@link ExceptionInformation}.
+//     *
+//     * @param e Ошибка.
+//     * @return Ошибка
+//     */
+//    @ExceptionHandler(Exception.class)
+//    public ResponseEntity<ExceptionInformation> resolve(
+//        final Exception e) {
+//        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+//                             .body(new ExceptionInformation(
+//                                 HTTPStatus.INTERNAL_SERVER_ERROR,
+//                                 e.getMessage()));
+//    }
 }
