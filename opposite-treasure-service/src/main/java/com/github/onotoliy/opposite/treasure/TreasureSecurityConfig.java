@@ -7,15 +7,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -85,23 +82,15 @@ public class TreasureSecurityConfig {
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
         JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(jwt -> {
-            List<GrantedAuthority> authorities = Optional.ofNullable(jwt.getClaims())
-                    .map(ra -> ra.get("realm_access"))
-                    .map(ra -> (Map<String, Object>) ra)
-                    .map(ra -> ra.get("roles"))
-                    .map(roles -> (List<String>) roles)
-                    .orElse(Collections.emptyList())
-                    .stream()
-                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
-                    .collect(Collectors.toList());
-
-            LOGGER.info(jwt.toString());
-            LOGGER.info(authorities.stream().map(GrantedAuthority::getAuthority).collect(Collectors.joining()));
-
-            return authorities;
-
-        });
+        converter.setJwtGrantedAuthoritiesConverter(jwt -> Optional.ofNullable(jwt.getClaims())
+                .map(ra -> ra.get("realm_access"))
+                .map(ra -> (Map<String, Object>) ra)
+                .map(ra -> ra.get("roles"))
+                .map(roles -> (List<String>) roles)
+                .orElse(Collections.emptyList())
+                .stream()
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                .collect(Collectors.toList()));
         return converter;
     }
 

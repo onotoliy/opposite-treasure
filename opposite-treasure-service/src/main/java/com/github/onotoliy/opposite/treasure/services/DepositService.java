@@ -14,6 +14,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
 /**
@@ -98,7 +101,10 @@ public class DepositService {
      * @return Депозита текущего пользователя
      */
     public Deposit me() {
-        return get(GUIDs.parse("b00c4f68-ed47-45d2-b96f-3d8cf768ea66"));
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Jwt jwt = (Jwt) authentication.getPrincipal();
+        String subject = jwt.getSubject();
+        return get(GUIDs.parse(subject));
     }
 
     /**

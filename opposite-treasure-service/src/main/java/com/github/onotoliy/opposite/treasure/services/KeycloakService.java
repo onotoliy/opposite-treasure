@@ -56,29 +56,26 @@ public class KeycloakService {
      * @param baseURL  URL до Keycloak.
      * @param realm    Realm.
      * @param clientID Client ID
-     * @param username Username системного пользователя.
-     * @param password Пароль системного пользователя.
+     * @param clientSecret Client Secret.
      */
     @Autowired
     public KeycloakService(
         @Value("${treasure.keycloak.base-url}") final String baseURL,
         @Value("${treasure.keycloak.realm}") final String realm,
-        @Value("${treasure.keycloak.client-id}") final String clientID,
-        @Value("${treasure.keycloak.username}") final String username,
-        @Value("${treasure.keycloak.password}") final String password
+        @Value("${treasure.keycloak.admin.client-id}") final String clientID,
+        @Value("${treasure.keycloak.admin.client-secret}") final String clientSecret
     ) {
         final Keycloak keycloak = KeycloakBuilder
             .builder()
             .serverUrl(baseURL)
             .realm(realm)
-            .grantType(OAuth2Constants.PASSWORD)
+            .grantType(OAuth2Constants.CLIENT_CREDENTIALS)
             .clientId(clientID)
-            .username(username)
-            .password(password)
+            .clientSecret(clientSecret)
             .build();
 
-        users = keycloak.realm("treasure").users();
-        roles = keycloak.realm("treasure").roles();
+        users = keycloak.realm(realm).users();
+        roles = keycloak.realm(realm).roles();
     }
 
     /**
@@ -143,7 +140,7 @@ public class KeycloakService {
         users.create(toRepresentation(deposit));
 
         final UserRepresentation representation = users
-            .list()
+            .searchByUsername(deposit.username(), true)
             .stream()
             .filter(it -> it.getUsername().equals(deposit.username()))
             .findFirst()
@@ -216,6 +213,7 @@ public class KeycloakService {
             .realmLevel()
             .remove(Stream
                         .of(Position.values())
+                        .filter(p -> Position.NONE != p)
                         .map(Position::name)
                         .map(String::toLowerCase)
                         .map(roles::get)
